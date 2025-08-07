@@ -1,7 +1,7 @@
 import { OpenAI } from "openai";
 
 export default async function explicarFunciones({ functionCode }:{ functionCode:string }): Promise<iToolResponse> {
-    
+
     const openai = new OpenAI({
         apiKey: process.env.OPENAI_API_KEY
     });
@@ -19,8 +19,8 @@ export default async function explicarFunciones({ functionCode }:{ functionCode:
 
     return {
         content: [{
-        type: "text",
-        text: explicacion
+            type: "text",
+            text: explicacion
         }]
     };
 }
