@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 // Siempre carga el .env desde la raíz, incluso si ejecutas desde dist/
-dotenv.config({ path: path.resolve(__dirname, "../.env") });
+dotenv.config({ path: path.resolve(__dirname, "../.env"), quiet: true });
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -16,7 +16,7 @@ import { CallToolResult } from "@modelcontextprotocol/sdk/types";
 
 
 async function main() {
-  
+
   const server = new McpServer({
     name: "mi-mcp-ejemplo",
     version: "1.0.2",
