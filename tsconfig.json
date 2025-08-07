@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",                   // Buena compatibilidad moderna
+    "module": "ESNext",                   // Para usar ESModules
+    "moduleResolution": "node",          // Para que resuelva igual que Node
+    "outDir": "dist",                    // Carpeta de salida de JS compilado
+    "rootDir": "src",                    // Carpeta donde están los TS
+    "esModuleInterop": true,            // Permite importar CommonJS fácilmente
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["src/**/*.ts"],            // Archivos a compilar
+  "exclude": ["node_modules", "dist"]    // Qué ignorar
+}
