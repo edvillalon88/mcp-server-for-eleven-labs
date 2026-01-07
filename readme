@@ -1,0 +1,164 @@
+# MCP ElevenLabs – RAG Informativo
+
+Este repositorio contiene un **servidor MCP (Model Context Protocol)** implementado en **TypeScript**, diseñado para integrarse con **ElevenLabs Agents** usando **transport STDIO**.
+
+El objetivo actual del proyecto es un **primer milestone (MVP del MVP)**: proporcionar **información confiable sobre una tienda y sus productos** mediante **RAG (Retrieval-Augmented Generation)**, consultando datos previamente vectorizados en **Elasticsearch**.
+
+---
+
+## 🎯 Alcance del proyecto (Milestone 1)
+
+* Servidor MCP en TypeScript
+* Comunicación vía **STDIO** (sin HTTP)
+* Consulta de productos y datos de la tienda usando RAG
+* Integración con ElevenLabs como agente informativo
+
+### ❌ Fuera de alcance en este milestone
+
+* Generación de ligas de compra
+* Detección de intención de compra
+* Envío de correos electrónicos
+* Procesos de pago
+
+---
+
+## 🧠 Arquitectura
+
+```text
+ElevenLabs Agent
+   ↓ (STDIO)
+Servidor MCP (Node.js / TypeScript)
+   ↓
+Elasticsearch (productos vectorizados)
+```
+
+* ElevenLabs **ejecuta el proceso** del MCP
+* La comunicación ocurre por `stdin` / `stdout`
+* El MCP actúa como proveedor de herramientas (tools)
+
+---
+
+## 🛠️ Stack tecnológico
+
+* **Node.js**
+* **TypeScript**
+* **@modelcontextprotocol/sdk**
+* **Elasticsearch** (vector store)
+* **Zod** (validación de esquemas)
+* **ElevenLabs Agents**
+
+---
+
+## 📁 Estructura del proyecto
+
+```text
+src/
+ ├── index.ts            # Entry point del servidor MCP
+ ├── tools/
+ │   ├── index.ts        # Registro de tools
+ │   ├── types.ts        # Tipos comunes (McpTool)
+ │   └── *.ts            # Implementaciones de tools RAG
+ └── services/
+     └── elastic.ts      # Cliente y consultas a Elasticsearch
+
+dist/
+ └── index.js            # Build compilado para ejecución
+```
+
+---
+
+## 🚀 Instalación
+
+```bash
+npm install
+```
+
+---
+
+## 🏗️ Build
+
+```bash
+npm run build
+```
+
+Esto generará el archivo ejecutable en:
+
+```text
+dist/index.js
+```
+
+---
+
+## ▶️ Ejecución local (STDIO)
+
+```bash
+node dist/index.js
+```
+
+⚠️ Importante:
+
+* No debe imprimirse ningún `console.log`
+* `stdout` debe contener **únicamente mensajes MCP válidos**
+
+---
+
+## 🔍 Pruebas con MCP Inspector
+
+Puedes probar el servidor usando **MCP Inspector**:
+
+* Transport: `STDIO`
+* Command: `node`
+* Arguments:
+
+```text
+D:\Ruta\Al\Proyecto\dist\index.js
+```
+
+Si el Inspector lista correctamente las tools, el servidor está funcionando.
+
+---
+
+## 🤖 Integración con ElevenLabs
+
+Este MCP está pensado para ser configurado como **Tool Provider** en un **ElevenLabs Agent**.
+
+Puntos clave:
+
+* Transport: **STDIO**
+* ElevenLabs ejecuta el proceso (`node dist/index.js`)
+* Las variables de entorno deben configurarse en ElevenLabs (no usar dotenv en producción)
+
+---
+
+## 🧾 System Prompt (resumen)
+
+El agente configurado con este MCP debe:
+
+* Responder únicamente preguntas informativas
+* Consultar productos y datos de la tienda vía RAG
+* No sugerir compras
+* No generar ligas
+* No solicitar datos personales
+
+---
+
+## 🔜 Próximos milestones
+
+* Detección de intención de compra
+* Generación de ligas de compra
+* Envío de correo electrónico
+* Separación de MCPs por responsabilidad
+
+---
+
+## ⚠️ Notas importantes
+
+* Este proyecto **no expone endpoints HTTP**
+* No es compatible con ngrok / Conveyer en STDIO
+* STDIO es el método recomendado para ElevenLabs actualmente
+
+---
+
+## 📄 Licencia
+
+MIT
